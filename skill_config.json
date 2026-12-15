@@ -1,0 +1,7 @@
+{
+  "task":"09-ppt-template-format-adaptation",
+  "modes":["generate","adapt"],
+  "require_notes":true,
+  "require_template":true,
+  "require_audience":false
+}

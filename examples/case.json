@@ -1,0 +1,4 @@
+{
+  "case_id":"synthetic-template-adaptation-minimal","synthetic":true,"task_file":"task.md","materials":[{"path":"source.txt"}],
+  "output_contract":{"case_id":"string","artifact":"object","sources":"array","evidence":"array","slides":"array","case_status":"string","verification":"array","change_log":"array","missing_information":"array","uncertainty":"array","errors":"array"}
+}

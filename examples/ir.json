@@ -1,0 +1,20 @@
+{
+  "schema_version":"1.0","mode":"adapt","case_id":"synthetic-template-adaptation-minimal","title":"Synthetic carrier transfer","language":"en",
+  "allow_default_template":true,"output_stem":"deck",
+  "sources":[{"id":"S1","path":"source.txt","sha256":"84abb4b8cd232f822b541153d2f0bdebe36d14858bcd34ffabbb577eeea4ed85"},{"id":"T1","path":"task.md","sha256":"8ee38e73096acbb55da46a4e58843cca82bbdc1ace0bbd7166ce07a77dece136"}],
+  "evidence":[
+    {"id":"E-Q","source_id":"S1","locator":{"line_start":2,"line_end":2},"quote":"Does an invented carrier retain more marker units during a fixed transfer?","claim":"The study question compares marker retention by carrier condition.","basis":"explicit"},
+    {"id":"E-M","source_id":"S1","locator":{"line_start":3,"line_end":3},"quote":"Compare carrier and carrier-free conditions at the same stated transfer time; replication and uncertainty are not reported.","claim":"The comparison uses the same transfer time and lacks replication/uncertainty information.","basis":"explicit"},
+    {"id":"E-R","source_id":"S1","locator":{"line_start":4,"line_end":4},"quote":"The carrier condition retains 8 marker units and the carrier-free condition retains 5 marker units.","claim":"The reported raw counts are 8 and 5 marker units.","basis":"explicit"},
+    {"id":"E-C","source_id":"S1","locator":{"line_start":5,"line_end":5},"quote":"The carrier condition has the larger reported count in this synthetic example; no mechanism or statistical significance is established.","claim":"The conclusion is limited to the larger reported count in this example.","basis":"explicit"}
+  ],
+  "style":{"body_font_pt":20,"minimum_body_font_pt":18,"enforce_font_sizes":true},
+  "slides":[
+    {"id":"title","role":"title","title":"Synthetic carrier transfer","layout":"Title Slide","key_message":"A source-bounded academic summary","notes":"State explicitly that all values are synthetic and that the talk contains no real experimental claim.","duration_seconds":30,"evidence_ids":["E-Q"]},
+    {"id":"question","role":"problem","title":"Research question","layout":"Title and Content","key_message":"Compare marker retention under two stated conditions.","bullets":[{"text":"Carrier versus carrier-free during a fixed transfer.","evidence_ids":["E-Q"]}],"notes":"Introduce the comparison without implying a mechanism.","duration_seconds":45,"evidence_ids":["E-Q"]},
+    {"id":"method","role":"method","title":"Stated method and limits","layout":"Title and Content","key_message":"Only the common transfer time is reported.","bullets":[{"text":"Both conditions use the same stated transfer time.","evidence_ids":["E-M"]},{"text":"Replication and uncertainty are not reported.","evidence_ids":["E-M"]}],"notes":"Do not invent sample size, variance or inferential statistics.","duration_seconds":45,"evidence_ids":["E-M"]},
+    {"id":"result","role":"result","title":"Core reported result","layout":"Title and Content","key_message":"Carrier: 8 units; carrier-free: 5 units.","bullets":[{"text":"These are raw synthetic counts, not an estimated effect size.","evidence_ids":["E-R"]}],"notes":"Read both values with their units and avoid calculating unsupported significance.","duration_seconds":45,"evidence_ids":["E-R"]},
+    {"id":"conclusion","role":"conclusion","title":"Bounded conclusion","layout":"Title and Content","key_message":"The carrier condition has the larger reported count here.","bullets":[{"text":"No mechanism, general rule or statistical significance is established.","evidence_ids":["E-C"]}],"notes":"Close within the stated synthetic scope and invite questions about missing evidence.","duration_seconds":45,"evidence_ids":["E-C"]}
+  ],
+  "uncertainty":[{"element_id":"conclusion","kind":"scope","detail":"Synthetic raw counts only; no replication, uncertainty, mechanism or significance.","blocking":false,"evidence_ids":["E-C","E-M"]}]
+}

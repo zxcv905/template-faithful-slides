@@ -1,0 +1,1 @@
+Adapt the synthetic scientific content into an editable 16:9 academic presentation. This text-only example explicitly permits the host default template; non-synthetic work must use the supplied template's actual masters/layouts. Preserve template slide size and master objects, remove template example slides, add source evidence and notes, and export real PDF and per-slide PNG.

@@ -1,0 +1,5 @@
+SYNTHETIC STUDY SUMMARY ONLY. No real experiment is described.
+Question: Does an invented carrier retain more marker units during a fixed transfer?
+Method: Compare carrier and carrier-free conditions at the same stated transfer time; replication and uncertainty are not reported.
+Result: The carrier condition retains 8 marker units and the carrier-free condition retains 5 marker units.
+Conclusion: The carrier condition has the larger reported count in this synthetic example; no mechanism or statistical significance is established.

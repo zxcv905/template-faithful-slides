@@ -1,0 +1,4 @@
+# Host prerequisites; never install packages at runtime
+# Python 3: python-pptx >=1.0,<2 (with lxml, Pillow), fonttools, matplotlib
+# System: LibreOffice/soffice and Poppler (pdfinfo, pdftotext, pdftoppm)
+# The renderer uses an isolated LibreOffice profile under the configured work directory.
