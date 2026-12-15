@@ -131,6 +131,9 @@ def boxes(slide,spec,w,h,brand):
         if i in manual:vbs.append(manual[i])
         else:
             x,y,W,H=vb;vbs.append([x+i0*W/n,y,W/n-.01*w,H]);i0+=1
+    if not brand and len(visual) in (3,4) and not manual and not any(o.get('box') for o in visual):
+        x,y,W,H=vb;gap=.018*w
+        vbs=[[x+(i%2)*(W+gap)/2,y+(i//2)*(H+.026*h)/2,(W-gap)/2,(H-.026*h)/2] for i in range(len(visual))]
     def custom(v):
         x,y,W,H=v;return [x*w,y*h,W*w,H*h]
     if spec.get('body_box'):bb=custom(spec['body_box'])
@@ -212,7 +215,8 @@ def generate(ir,paths,out,work,special):
         notes=sl.notes_slide.notes_text_frame
         require(notes is not None,'layout lacks notes body')
         notes.text=s.get('notes','')+'\n'+s.get('transition','')+'\n'+s.get('cue','')+'\n'+foot+'\n'+' '.join(eids)
-        report['pages'].append(dict(page=i,layout=layout.name,master=str(m.part.partname),layout_part=str(layout.part.partname),body_slot=body.placeholder_format.idx if body is not None and body.is_placeholder else None,objects=vinfo,refs=eids,title=s['title']))
+        from story import fit
+        report['pages'].append(dict(text_fit=fit(sl,s,template),page=i,layout=layout.name,master=str(m.part.partname),layout_part=str(layout.part.partname),body_slot=body.placeholder_format.idx if body is not None and body.is_placeholder else None,objects=vinfo,refs=eids,title=s['title']))
     path=out/(ir['output_stem']+'.pptx');prs.save(str(path))
     dump(out/'template_report.json',report)
     return path,report['pages']

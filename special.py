@@ -15,13 +15,14 @@ def select(page,key):
 def content(sh):
     return bool(sh.has_text_frame and sh.text.strip() or sh.has_table or sh.has_chart or sh._element.tag.endswith('}pic') or sh._element.tag.endswith('}grpSp'))
 def plan(ir,paths,out):
-    reports=[];problems=[];used={}
+    reports=[];problems=[];used={};seen={}
     for i,s in enumerate(ir['slides'],1):
         f=s.get('from_slide')
         if not f:continue
         sid=f['source_id'];prs=source(paths[sid]);pg=locate(prs,f)
         used.setdefault(sid,set()).add(f['slide'])
         ids=set();omissions=f.get('omit',{})
+        require(len(set(f.get('body_ids',[])))==len(f.get('body_ids',[])) and f.get('title_id') not in f.get('body_ids',[]),'duplicate text mapping')
         if f.get('title_id') is not None:
             sh=select(pg,f['title_id']);s['title']=sh.text;ids.add(sh.shape_id)
         for idx in f.get('body_ids',[]):
@@ -36,6 +37,10 @@ def plan(ir,paths,out):
                 problems.append(f'page {i}: explain deliberate notes revision with notes_reason')
         for v in s.get('visuals',[]):
             if v['kind']=='source_object':
+                objkey=(sid,f['slide'],v['shape_id'])
+                if objkey in seen and not str(v.get('reuse_reason','')).strip():
+                    problems.append(f'page {i}: explain reuse of {objkey} from page {seen[objkey]}')
+                seen[objkey]=i
                 v.update(source_id=sid,slide=f['slide']);select(pg,v['shape_id']);ids.add(v['shape_id'])
         require(all(isinstance(v,str) and v.strip() for v in omissions.values()),'record a reason for every omission')
         require(not ids.intersection(map(int,omissions)),'object listed as both transferred and omitted')

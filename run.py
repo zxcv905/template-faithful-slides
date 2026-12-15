@@ -116,6 +116,7 @@ def inspect_file(out,ir,path,required):
 def handle(a,out,work,case,root,result,cfg):
     from office import require,inventory
     from support import enrich,brief,check_inputs,page_ledger
+    import grounding,story
     if a.command=='prepare':
         extras=[{'path':p.relative_to(root).as_posix()} for p in sorted(root.rglob('*')) if p.is_file() and p.name!='case.json' and not p.is_symlink()]
         entries=index_inputs(dict(case,discovered=extras),root,work)
@@ -125,6 +126,7 @@ def handle(a,out,work,case,root,result,cfg):
             if s['path'].lower().endswith('.pptx'):
                 try:inventories.append(dict(path=s['path'],inventory=inventory(inside(root,s['path']))))
                 except Exception as e:inventories.append(dict(path=s['path'],error=str(e)))
+        story.catalog(inventories,work)
         dump(work/'deck_inventories.json',inventories);dump(out/'probe.json',probe())
         dump(work/'seed.json',dict(case_id=case['case_id'],schema_version='3',brief={},sources=[dict(id='S'+str(j),path=s['path'],sha256=s['sha256']) for j,s in enumerate(entries,1) if s.get('sha256')],evidence=[],slides=[]))
         result['sources']=[{k:x[k] for k in ('path','status','sha256') if k in x} for x in entries]
@@ -153,7 +155,7 @@ def handle(a,out,work,case,root,result,cfg):
     import special,deck
     from render import render
     require(not (out/'artifact_manifest.json').exists(),'use fresh output directory for rebuild')
-    ir=read(a.ir);ir.setdefault('output_stem','deck')
+    ir=grounding.resolve(read(a.ir),root,work,office=True);ir.setdefault('output_stem','deck')
     # Migration and time allocation resolve into the editable plan. Keep the author's original for repairs.
     dump(out/'author_plan.json',ir)
     paths,ev,manual=validate(ir,case,root,cfg)
@@ -172,6 +174,9 @@ def handle(a,out,work,case,root,result,cfg):
     write_result(out,copy.deepcopy(result),case,ir)
     inv=inventory(path);result['slides']=[dict(slide=p['slide'],layout=p['layout'],notes=p['notes'],objects=p['shapes']) for p in inv['slides']]
     result['artifact']['author_plan']='author_plan.json'
+    story.placement(ir,path,out)
+    story.claims(ir,inv,out)
+    result['artifact'].update(placement='placement.json',story='story.md',claim_review='claim_review.json')
     if a.command=='preflight':
         inspect_file(out,ir,path,False)
         result['verification'].append(check('preflight only, rendering not checked',None))
@@ -188,6 +193,8 @@ def handle(a,out,work,case,root,result,cfg):
             if key=='timing':result[key]=read(out/(key+'.json'))
     if (out/'speaker.md').exists():result['artifact']['speaker_script']='speaker.md'
     inspect_file(out,ir,path,True)
+    story.rendered(path.with_suffix('.pdf'),inv,out)
+    result['artifact']['rendered_text']='rendered_text.json'
     rows=page_ledger(out,ir,inv,result['artifact'])
     for record,row in zip(result['slides'],rows):
         record.update({k:row[k] for k in ['role','claim','evidence_ids','preview','source_slide']})
